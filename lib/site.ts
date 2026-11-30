@@ -5,8 +5,11 @@ export const site = {
   name: "Aayush Sharma",
   /** Canonical address, used for link previews, the sitemap and robots.txt. */
   url: "https://aayyus-portfolio-nxt.vercel.app",
+  /** Search-result title: leads with the phrase people actually search for. */
+  title: "Aayush Sharma — Freelance Shopify Developer & Shopify Expert",
   description:
-    "Shopify 360 developer building storefronts that sell: custom theme development, Klaviyo automation, Meta advertising and conversion rate optimisation.",
+    "Freelance Shopify developer based in Kathmandu, Nepal, working with brands worldwide. Custom Shopify theme development, store builds, Klaviyo email automation, Meta ads tracking and conversion rate optimisation.",
+  location: { city: "Kathmandu", country: "Nepal", countryCode: "NP" },
   wordmark: "aayush",
   email: "aayushat902@gmail.com",
   roles: [

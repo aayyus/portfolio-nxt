@@ -1,3 +1,5 @@
+import Faq from "./components/Faq";
+import { faqs } from "@/lib/faq";
 import React from "react";
 import SiteHeader from "./components/SiteHeader";
 import Hero from "./components/Hero";
@@ -42,15 +44,53 @@ export default async function page() {
   const { projects, skills } = await loadContent();
 
   // Structured data so search engines understand who the site is about
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const person = {
     "@type": "Person",
+    "@id": `${site.url}/#person`,
     name: site.name,
     url: site.url,
+    image: `${site.url}/aayush.jpg`,
     email: `mailto:${site.email}`,
-    jobTitle: site.roles[0],
-    knowsAbout: skills.map((s) => s.text),
+    jobTitle: "Freelance Shopify Developer",
+    knowsAbout: ["Shopify", "Shopify theme development", ...skills.map((s) => s.text)],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.location.city,
+      addressCountry: site.location.countryCode,
+    },
     sameAs: socials.map((s) => s.href),
+  };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      person,
+      {
+        "@type": "ProfessionalService",
+        "@id": `${site.url}/#service`,
+        name: `${site.name} — Shopify Developer`,
+        url: site.url,
+        image: `${site.url}/aayush.jpg`,
+        description: site.description,
+        founder: { "@id": `${site.url}/#person` },
+        areaServed: "Worldwide",
+        address: person.address,
+        serviceType: [
+          "Shopify development",
+          "Shopify theme customisation",
+          "Klaviyo email automation",
+          "Meta ads tracking",
+          "Conversion rate optimisation",
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   };
 
   return (
@@ -76,6 +116,7 @@ export default async function page() {
         <About projectCount={projects.length} skillCount={skills.length} />
         <Works projects={projects} />
         <Stack skills={skills} />
+        <Faq />
         <Contact />
       </main>
     </MotionPrefs>

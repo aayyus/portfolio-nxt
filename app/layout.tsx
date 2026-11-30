@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], display: "swap" });
 
-const title = `${site.name} — ${site.roles[0]}`;
+const title = site.title;
 
 // The link-preview image comes from app/opengraph-image.tsx
 export const metadata: Metadata = {
@@ -16,7 +16,12 @@ export const metadata: Metadata = {
   authors: { name: site.name },
   keywords: [
     "Shopify developer",
+    "freelance Shopify developer",
+    "Shopify expert",
+    "hire Shopify developer",
+    "Shopify developer Nepal",
     "Shopify theme development",
+    "Shopify store setup",
     "Klaviyo",
     "Meta ads",
     "conversion rate optimisation",

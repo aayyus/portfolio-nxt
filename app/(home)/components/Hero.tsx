@@ -201,9 +201,14 @@ export default function Hero({ skills }: { skills: Skill[] }) {
       <div className="grid grid-cols-4 border-t border-ink/40 md:grid-cols-12">
         <div className="col-span-4 flex items-end px-4 pt-8 md:col-span-7 md:px-6">
           <h1 className="w-full">
+            {/* The animated letters are hidden from search engines and screen
+                readers; this is the heading they read instead */}
+            <span className="sr-only">
+              {site.name}, freelance {site.roles[0]} in {site.location.city},{" "}
+              {site.location.country}
+            </span>
             <StaggerWord
               text={`${site.wordmark}.`}
-              label={`${site.name}, ${site.roles[0]}`}
               afterIntro
               className="wordmark text-[clamp(5rem,15vw,15rem)]"
             />

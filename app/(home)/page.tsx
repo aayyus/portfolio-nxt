@@ -1,3 +1,5 @@
+import Services from "./components/Services";
+import { getPublishedGuides } from "@/lib/guides";
 import Faq from "./components/Faq";
 import { faqs } from "@/lib/faq";
 import React from "react";
@@ -11,7 +13,7 @@ import CursorGlow from "./components/CursorGlow";
 import SmoothScroll from "./components/SmoothScroll";
 import Intro from "./components/Intro";
 import MotionPrefs from "./components/MotionPrefs";
-import { site, socials } from "@/lib/site";
+import { services, site, socials } from "@/lib/site";
 import { readJson } from "@/lib/storage";
 import type { Project, Skill } from "@/lib/types";
 import fallbackProjects from "@/data/projects.json";
@@ -42,6 +44,7 @@ async function loadContent(): Promise<{ projects: Project[]; skills: Skill[] }> 
 
 export default async function page() {
   const { projects, skills } = await loadContent();
+  const hasGuides = (await getPublishedGuides()).length > 0;
 
   // Structured data so search engines understand who the site is about
   const person = {
@@ -74,13 +77,7 @@ export default async function page() {
         founder: { "@id": `${site.url}/#person` },
         areaServed: "Worldwide",
         address: person.address,
-        serviceType: [
-          "Shopify development",
-          "Shopify theme customisation",
-          "Klaviyo email automation",
-          "Meta ads tracking",
-          "Conversion rate optimisation",
-        ],
+        serviceType: services.map((s) => s.title),
       },
       {
         "@type": "FAQPage",
@@ -114,10 +111,11 @@ export default async function page() {
       <main className="overflow-x-clip">
         <Hero skills={skills} />
         <About projectCount={projects.length} skillCount={skills.length} />
+        <Services />
         <Works projects={projects} />
         <Stack skills={skills} />
         <Faq />
-        <Contact />
+        <Contact showGuides={hasGuides} />
       </main>
     </MotionPrefs>
   );

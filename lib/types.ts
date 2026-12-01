@@ -17,3 +17,19 @@ export type Skill = {
   description: string;
   icon: string;
 };
+
+export type Guide = {
+  id: string;
+  /** Address of the page: /guides/<slug> */
+  slug: string;
+  title: string;
+  /** One or two sentences, shown in search results and on the guides list. */
+  description: string;
+  /** Markdown */
+  body: string;
+  /** Drafts are only visible in the admin panel. */
+  published: boolean;
+  /** ISO date (YYYY-MM-DD) first published or created */
+  date: string;
+  updated?: string;
+};

@@ -28,9 +28,14 @@ With only those two set, the site reads and writes `data/projects.json` and `dat
 | --- | --- |
 | Name, roles, email, social links, clock cities | `lib/site.ts` |
 | Colours (light and dark) | the two `--paper` / `--ink` pairs at the top of `app/globals.css` |
-| Projects and skills | the admin panel (stored in Postgres in production) |
+| Projects, skills and guides | the admin panel (stored in Postgres in production) |
+| Services and FAQ text | `services` in `lib/site.ts`, `lib/faq.ts` |
 | About-section text | `app/(home)/components/About.tsx` |
 | Logo / favicon | `app/icon.svg`, `app/apple-icon.png`, and the `Logo` component in `app/(home)/components/ui.tsx` |
+
+## Guides
+
+Articles live at `/guides/<slug>` and are written in Markdown in the admin panel. A guide is a private draft until you press Publish; drafts can be previewed at `/admin/preview/<slug>`. Published guides are added to the sitemap and a small "Guides" link appears in the homepage footer. Three starter drafts ship in `data/guides.json`.
 
 ## Production (Vercel)
 

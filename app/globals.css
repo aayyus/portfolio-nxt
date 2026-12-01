@@ -195,3 +195,43 @@ body.custom-cursor * {
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--ink) / 0.6);
 }
+
+/* Long-form text on the guides pages (rendered from Markdown) */
+@layer components {
+  .guide-body {
+    @apply text-[1.0625rem] leading-[1.75];
+  }
+  .guide-body > * + * {
+    @apply mt-5;
+  }
+  .guide-body h2 {
+    @apply mt-12 text-2xl font-semibold leading-tight tracking-[-0.03em] md:text-3xl;
+  }
+  .guide-body h3 {
+    @apply mt-8 text-xl font-semibold tracking-[-0.02em];
+  }
+  .guide-body ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+  .guide-body ol {
+    @apply list-decimal space-y-2 pl-5;
+  }
+  .guide-body a {
+    @apply underline underline-offset-4;
+  }
+  .guide-body strong {
+    @apply font-semibold;
+  }
+  .guide-body code {
+    @apply bg-ink/10 px-1.5 py-0.5 text-[0.9em];
+  }
+  .guide-body pre {
+    @apply overflow-x-auto border border-ink/40 p-4 text-sm leading-relaxed;
+  }
+  .guide-body pre code {
+    @apply bg-transparent p-0;
+  }
+  .guide-body blockquote {
+    @apply border-l-2 border-ink pl-4 opacity-80;
+  }
+}

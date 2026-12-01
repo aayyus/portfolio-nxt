@@ -1,6 +1,21 @@
 import type { MetadataRoute } from "next";
+import { getPublishedGuides } from "@/lib/guides";
 import { site } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const guides = await getPublishedGuides();
+  return [
+    { url: site.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    ...(guides.length
+      ? [{ url: `${site.url}/guides`, changeFrequency: "weekly" as const, priority: 0.7 }]
+      : []),
+    ...guides.map((g) => ({
+      url: `${site.url}/guides/${g.slug}`,
+      lastModified: new Date(g.updated ?? g.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
 }

@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import type { ImageAlign, Project, Skill } from "@/lib/types";
+import type { Guide, ImageAlign, Project, Skill } from "@/lib/types";
+import GuidesAdmin from "./GuidesAdmin";
 import { getIcon, ICON_LABELS } from "@/lib/icons";
 import {
   LuTrash2,
@@ -53,9 +54,11 @@ const emptySkill = { text: "", description: "", icon: "SiShopify" };
 export default function AdminDashboard({
   initialProjects,
   initialSkills,
+  initialGuides,
 }: {
   initialProjects: Project[];
   initialSkills: Skill[];
+  initialGuides: Guide[];
 }) {
   const router = useRouter();
   const [projects, setProjects] = useState(initialProjects);
@@ -459,7 +462,7 @@ export default function AdminDashboard({
         </section>
 
         {/* Skills */}
-        <section className="mt-12 pb-16">
+        <section className="mt-12">
           <h2 className="flex items-center gap-2 text-xl font-bold">
             <LuWrench className="h-5 w-5 text-green-400" />
             Skills <span className="text-sm font-normal text-white/40">({skills.length})</span>
@@ -550,6 +553,8 @@ export default function AdminDashboard({
             })}
           </ul>
         </section>
+
+        <GuidesAdmin initialGuides={initialGuides} />
       </div>
     </main>
   );

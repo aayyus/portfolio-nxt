@@ -12,7 +12,7 @@ import path from "path";
  *   images to Vercel Blob for a permanent public URL.
  */
 
-type DataFile = "projects" | "skills";
+type DataFile = "projects" | "skills" | "guides";
 
 const POSTGRES_URL = process.env.POSTGRES_URL;
 

@@ -22,6 +22,26 @@ export const site = {
   homeCity: "Kathmandu",
 };
 
+/** The "What I do" section, and the services listed for search engines. */
+export const services = [
+  {
+    title: "Shopify development",
+    text: "Custom themes and theme customisation in Liquid, JavaScript and CSS: new sections your team can edit, store builds, migrations and speed work.",
+  },
+  {
+    title: "Klaviyo email automation",
+    text: "Welcome, abandoned cart, browse abandonment and post-purchase flows, with the segmentation and templates to keep customers coming back.",
+  },
+  {
+    title: "Meta ads tracking",
+    text: "Meta pixel and Conversions API set up properly, so purchases are measured accurately and your campaigns have reliable data to learn from.",
+  },
+  {
+    title: "Conversion rate optimisation",
+    text: "Product page, cart and checkout improvements based on how shoppers actually behave, so more of the traffic you already have ends in an order.",
+  },
+];
+
 export const socials = [
   {
     label: "LinkedIn",
@@ -35,6 +55,7 @@ export const socials = [
 export const navLinks = [
   { label: "work", href: "#work" },
   { label: "about", href: "#about" },
+  { label: "services", href: "#services" },
   { label: "stack", href: "#stack" },
   { label: "contact", href: "#contact" },
 ];

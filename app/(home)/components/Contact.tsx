@@ -2,7 +2,7 @@ import React from "react";
 import { site, socials } from "@/lib/site";
 import { Frame, Reveal, RollButton, RollText, SectionTitle, StaggerWord } from "./ui";
 
-export default function Contact() {
+export default function Contact({ showGuides = false }: { showGuides?: boolean }) {
   const links = [
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
     ...socials.map((s) => ({ label: s.label, value: s.handle, href: s.href })),
@@ -62,6 +62,11 @@ export default function Contact() {
             © {new Date().getFullYear()} {site.name}
           </span>
           <span className="hidden sm:inline">Shopify · Klaviyo · Meta · CRO</span>
+          {showGuides && (
+            <a href="/guides" className="group/roll">
+              <RollText>Guides</RollText>
+            </a>
+          )}
           <a href="#top" className="group/roll">
             <RollText>Back to top ↑</RollText>
           </a>

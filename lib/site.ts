@@ -4,7 +4,7 @@ import type { ImageAlign } from "./types";
 export const site = {
   name: "Aayush Sharma",
   /** Canonical address, used for link previews, the sitemap and robots.txt. */
-  url: "https://www.aayushsharma.work",
+  url: "https://aayushsharma.work",
   /** Search-result title: leads with the phrase people actually search for. */
   title: "Aayush Sharma — Freelance Shopify Developer & Shopify Expert",
   description:

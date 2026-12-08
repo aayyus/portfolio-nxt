@@ -1,12 +1,16 @@
 import React from "react";
+import { SiMeta, SiShopify } from "react-icons/si";
+import { LuMail, LuTrendingUp } from "react-icons/lu";
 import { cn } from "@/lib/utils";
 import { services } from "@/lib/site";
 import { Frame, Reveal, SectionTitle } from "./ui";
 
-/** What can be hired, in plain words: a 2×2 grid on the shared rails. */
+const ICONS = [SiShopify, LuMail, SiMeta, LuTrendingUp];
+
+/** What can be hired, in plain words: a 2×2 grid on an inverted band. */
 export default function Services() {
   return (
-    <section id="services" className="scroll-mt-16">
+    <section id="services" className="band scroll-mt-16">
       <Frame>
         <SectionTitle eyebrow="What I" word="do" />
         <ul className="grid border-b border-ink/40 md:grid-cols-2">
@@ -20,8 +24,15 @@ export default function Services() {
                 i >= services.length - 2 && "md:border-b-0"
               )}
             >
-              <span className="label tabular-nums opacity-50">
-                {String(i + 1).padStart(2, "0")}
+              <span className="flex items-start justify-between">
+                <span className="label tabular-nums opacity-50">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {React.createElement(ICONS[i] ?? LuTrendingUp, {
+                  "aria-hidden": true,
+                  className:
+                    "h-7 w-7 opacity-80 transition-transform duration-600 ease-out-expo group-hover:-rotate-6 group-hover:scale-110",
+                })}
               </span>
               <Reveal delay={(i % 2) * 0.08}>
                 <h3 className="text-2xl font-semibold tracking-[-0.03em] md:text-4xl">

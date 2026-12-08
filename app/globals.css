@@ -235,3 +235,18 @@ body.custom-cursor * {
     @apply border-l-2 border-ink pl-4 opacity-80;
   }
 }
+
+/* An inverted band: swaps paper and ink inside it, so every child that uses
+   the palette (borders, text, hovers) flips with no extra classes */
+@layer base {
+  .band {
+    --paper: 31 61 43;
+    --ink: 237 230 214;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+  }
+  .dark .band {
+    --paper: 237 230 214;
+    --ink: 14 20 16;
+  }
+}

@@ -1,6 +1,6 @@
 import React from "react";
 import { site, socials } from "@/lib/site";
-import { Frame, Reveal, RollButton, RollText, SectionTitle, StaggerWord } from "./ui";
+import { Frame, Reveal, RollText, SectionTitle, StaggerWord } from "./ui";
 
 export default function Contact({ showGuides = false }: { showGuides?: boolean }) {
   const links = [
@@ -19,9 +19,20 @@ export default function Contact({ showGuides = false }: { showGuides?: boolean }
                 Got a store in mind? I&apos;d love to hear about it.
               </p>
             </Reveal>
-            <div className="mt-10">
-              <RollButton href={`mailto:${site.email}`}>Contact me</RollButton>
-            </div>
+            {/* The address itself, set large: the one thing to act on here */}
+            <a
+              href={`mailto:${site.email}`}
+              className="group/mail mt-10 block break-all font-semibold leading-tight tracking-[-0.04em]"
+              style={{ fontSize: "clamp(1.5rem, 3.4vw, 2.75rem)" }}
+            >
+              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-600 ease-out-expo group-hover/mail:bg-[length:100%_2px]">
+                {site.email}
+              </span>
+              <span className="ml-2 inline-block transition-transform duration-450 group-hover/mail:-translate-y-1 group-hover/mail:translate-x-1">
+                ↗
+              </span>
+            </a>
+
           </div>
           <ul className="md:col-span-4">
             {links.map((link) => {

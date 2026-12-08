@@ -10,7 +10,7 @@ export const faqs = [
   },
   {
     q: "Do you work with clients outside Nepal?",
-    a: "Yes. I'm based in Kathmandu, Nepal, and work remotely with brands worldwide — including stores in Australia — overlapping working hours wherever needed.",
+    a: "Yes. I'm based in Kathmandu, Nepal, and work remotely with brands worldwide, including stores in Australia, overlapping working hours wherever needed.",
   },
   {
     q: "Can you customise my existing Shopify theme?",
@@ -23,6 +23,10 @@ export const faqs = [
   {
     q: "Can you set up Meta ads tracking for Shopify?",
     a: "Yes. I configure the Meta pixel and Conversions API so purchases and other events are tracked accurately, which gives your ad campaigns reliable data to optimise against.",
+  },
+  {
+    q: "Have you built a Shopify app?",
+    a: "Yes. I designed and built Croezy, an A/B testing app for Shopify stores that compares revenue per visitor between a control and a variant. It is in early access at croezy.store.",
   },
   {
     q: "How do I hire you for a Shopify project?",

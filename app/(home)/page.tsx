@@ -1,3 +1,4 @@
+import App from "./components/App";
 import Services from "./components/Services";
 import { getPublishedGuides } from "@/lib/guides";
 import Faq from "./components/Faq";
@@ -13,7 +14,7 @@ import CursorGlow from "./components/CursorGlow";
 import SmoothScroll from "./components/SmoothScroll";
 import Intro from "./components/Intro";
 import MotionPrefs from "./components/MotionPrefs";
-import { services, site, socials } from "@/lib/site";
+import { app, services, site, socials } from "@/lib/site";
 import { readJson } from "@/lib/storage";
 import type { Project, Skill } from "@/lib/types";
 import fallbackProjects from "@/data/projects.json";
@@ -80,6 +81,16 @@ export default async function page() {
         serviceType: services.map((s) => s.title),
       },
       {
+        "@type": "SoftwareApplication",
+        "@id": `${site.url}/#app`,
+        name: app.name,
+        url: app.url,
+        description: app.intro,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Shopify",
+        author: { "@id": `${site.url}/#person` },
+      },
+      {
         "@type": "FAQPage",
         mainEntity: faqs.map((f) => ({
           "@type": "Question",
@@ -113,6 +124,7 @@ export default async function page() {
         <About projectCount={projects.length} skillCount={skills.length} />
         <Services />
         <Works projects={projects} />
+        <App />
         <Stack skills={skills} />
         <Faq />
         <Contact showGuides={hasGuides} />

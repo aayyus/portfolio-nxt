@@ -12,8 +12,8 @@ export default function About({
   const stats = [
     { value: String(projectCount), label: "Stores & sites shipped" },
     { value: String(skillCount), label: "Tools in the stack" },
-    { value: "360°", label: "Shopify coverage" },
-    { value: "100%", label: "Client focused" },
+    { value: "1", label: "Shopify app of my own" },
+    { value: "8", label: "Kinds of A/B test in Croezy" },
   ];
 
   return (
@@ -24,8 +24,8 @@ export default function About({
           <div className="border-b border-ink/40 p-4 md:col-span-4 md:border-b-0 md:border-r md:p-6 md:pb-10">
             <Reveal>
               <p className="text-lg leading-relaxed md:text-xl">
-                I&apos;m Aayush — a freelance Shopify developer in Kathmandu, Nepal,
-                building storefronts that actually sell for brands around the world. I work across the whole life of an online store, from the
+                I&apos;m Aayush, a freelance Shopify developer in Kathmandu, Nepal. I build
+                storefronts that sell, for brands around the world. I work across the whole life of an online store, from the
                 first line of theme code to the email that brings a customer back.
               </p>
             </Reveal>

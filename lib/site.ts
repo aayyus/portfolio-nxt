@@ -45,6 +45,21 @@ export const app = {
     kind: "Offer test",
     control: { letter: "A", label: "$5.99 shipping", value: 2.41 },
     variant: { letter: "B", label: "free over $50", value: 2.78 },
+    /** The app's list of tests; the first is the one shown open */
+    tests: [
+      { name: "Free shipping threshold", kind: "Offer", status: "Winner" },
+      { name: "Product page headline", kind: "Content", status: "Too early" },
+      { name: "Linen tee, $24 or $27", kind: "Price", status: "Too early" },
+      { name: "New theme against current", kind: "Theme", status: "Running" },
+      { name: "Two for $40", kind: "Offer", status: "Paused" },
+      { name: "Delivery note at checkout", kind: "Checkout", status: "Running" },
+    ],
+    funnel: [
+      { step: "Product page", a: "100%", b: "100%" },
+      { step: "Added to cart", a: "9.8%", b: "11.2%" },
+      { step: "Checkout", a: "4.1%", b: "4.9%" },
+      { step: "Ordered", a: "2.6%", b: "3.0%" },
+    ],
     readiness: [
       { label: "Orders per group", value: "312 of 300" },
       { label: "Days running", value: "9 of 7" },

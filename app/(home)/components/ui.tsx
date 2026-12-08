@@ -269,3 +269,49 @@ export function Logo({ className, title }: { className?: string; title?: string 
     </svg>
   );
 }
+
+/**
+ * A browser window: three dots, an address, then the content. Used to
+ * present screenshots and app screens as the live things they are, on a
+ * tinted stage (see `Stage`).
+ */
+export function WindowFrame({
+  address,
+  children,
+  className,
+}: {
+  address: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "overflow-hidden rounded-lg border border-ink/40 bg-paper shadow-[0_32px_64px_-32px_rgb(var(--ink)/0.55)]",
+        className
+      )}
+    >
+      <div className="grid h-8 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-ink/40 px-3 md:h-10 md:px-4">
+        <span className="flex gap-1.5" aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="h-2 w-2 rounded-full border border-ink/50 md:h-2.5 md:w-2.5" />
+          ))}
+        </span>
+        <span className="label max-w-[60vw] truncate rounded-full border border-ink/25 px-3 py-1 normal-case tracking-normal opacity-80 md:px-5 md:py-1.5 md:text-[0.7rem]">
+          {address}
+        </span>
+        <span />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** The tinted ground a WindowFrame sits on. */
+export function Stage({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={cn("relative bg-ink/[0.08] px-3 py-5 md:px-20 md:py-14", className)}>
+      {children}
+    </div>
+  );
+}

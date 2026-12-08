@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { getIcon, ICON_LABELS } from "@/lib/icons";
 import { site } from "@/lib/site";
 import type { Project } from "@/lib/types";
-import { EASE, Frame, Marquee, RollText, SectionTitle } from "./ui";
+import { EASE, Frame, Marquee, RollText, SectionTitle, Stage, WindowFrame } from "./ui";
 
 // Width/height of the project image box: the middle of the uploaded
 // screenshots' range (about 1.7–2.15), so bars on any of them stay thin.
@@ -29,6 +29,15 @@ const wipe = {
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+/** "https://www.torbreck.com/" → "torbreck.com", for the window's address bar */
+function hostname(link: string): string {
+  try {
+    return new URL(link).hostname.replace(/^www\./, "");
+  } catch {
+    return link;
+  }
+}
 
 export default function Works({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState(0);
@@ -87,12 +96,15 @@ export default function Works({ projects }: { projects: Project[] }) {
           }}
           className="outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
         >
-          {/* Full-width screenshot in a fixed-shape box, so the section
-              doesn't change height between projects. object-contain keeps
-              every screenshot whole; the few that aren't this shape get thin
-              bars rather than being cropped. */}
+          {/* The screenshot sits in a browser window on a tinted stage. The
+              window's viewport is a fixed-shape box, so the section doesn't
+              change height between projects. object-contain keeps every
+              screenshot whole; the few that aren't this shape get thin bars
+              rather than being cropped. */}
+          <Stage className="border-b border-ink/40">
+          <WindowFrame address={hostname(p.link)}>
           <div
-            className="relative overflow-hidden border-b border-ink/40 bg-ink/10"
+            className="relative overflow-hidden bg-ink/10"
             style={{ aspectRatio: String(FRAME_RATIO) }}
           >
             {/* Drag or swipe sideways to change project. It springs back to
@@ -141,7 +153,7 @@ export default function Works({ projects }: { projects: Project[] }) {
                   src={p.cover}
                   alt={p.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 84vw"
+                  sizes="(max-width: 768px) 95vw, 72vw"
                   // Screenshots are full of small text, which the default
                   // quality (75) visibly blurs
                   quality={90}
@@ -161,8 +173,10 @@ export default function Works({ projects }: { projects: Project[] }) {
               className="pointer-events-none absolute inset-0 z-10 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
             />
             </motion.div>
-            {/* Arrows over the image. Siblings of the drag area (not inside
-                it), so pressing one never starts a drag. */}
+          </div>
+          </WindowFrame>
+            {/* Arrows beside the window (over its edges on a phone). Outside
+                the drag area, so pressing one never starts a drag. */}
             {([-1, 1] as const).map((dir) => (
               <button
                 key={dir}
@@ -171,13 +185,13 @@ export default function Works({ projects }: { projects: Project[] }) {
                 aria-label={dir === -1 ? "Previous project" : "Next project"}
                 className={cn(
                   "absolute top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center border border-ink/50 bg-paper/85 text-lg text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink hover:text-paper md:h-14 md:w-14",
-                  dir === -1 ? "left-3 md:left-4" : "right-3 md:right-4"
+                  dir === -1 ? "left-1 md:left-3" : "right-1 md:right-3"
                 )}
               >
                 {dir === -1 ? "←" : "→"}
               </button>
             ))}
-          </div>
+          </Stage>
 
           <div className="flex flex-col md:grid md:grid-cols-10">
             {/* Detail card */}

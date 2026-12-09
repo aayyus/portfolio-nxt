@@ -73,6 +73,9 @@ export default function Contact({ showGuides = false }: { showGuides?: boolean }
             © {new Date().getFullYear()} {site.name}
           </span>
           <span className="hidden sm:inline">Shopify · Klaviyo · Meta · CRO</span>
+          <a href="/shopify-app-developer" className="group/roll">
+            <RollText>Shopify apps</RollText>
+          </a>
           {showGuides && (
             <a href="/guides" className="group/roll">
               <RollText>Guides</RollText>

@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     "Shopify expert",
     "hire Shopify developer",
     "Shopify developer Nepal",
+    "Shopify app developer",
+    "Shopify A/B testing app",
     "Shopify theme development",
     "Shopify store setup",
     "Klaviyo",

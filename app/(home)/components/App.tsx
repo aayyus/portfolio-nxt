@@ -163,6 +163,12 @@ export default function App() {
               <p className="text-lg leading-relaxed md:text-xl">{app.intro}</p>
               <p className="mt-5 leading-relaxed opacity-80">{app.detail}</p>
             </Reveal>
+            <a
+              href="/shopify-app-developer"
+              className="mt-6 inline-block underline underline-offset-4 opacity-80 hover:opacity-100"
+            >
+              Shopify app development: what I build →
+            </a>
             <ul className="mt-8 border-t border-ink/40">
               {app.facts.map((fact) => (
                 <li key={fact} className="border-b border-ink/40 py-3 text-sm last:border-b-0">

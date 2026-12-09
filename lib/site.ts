@@ -6,7 +6,7 @@ export const site = {
   /** Canonical address, used for link previews, the sitemap and robots.txt. */
   url: "https://aayushsharma.work",
   /** Search-result title: leads with the phrase people actually search for. */
-  title: "Aayush Sharma — Freelance Shopify Developer & Shopify Expert",
+  title: "Aayush Sharma — Freelance Shopify Developer & Shopify App Developer",
   description:
     "Freelance Shopify developer based in Kathmandu, Nepal, working with brands worldwide, and maker of Croezy, an A/B testing app for Shopify. Theme development, store builds, Klaviyo email automation, Meta ads tracking and conversion rate optimisation.",
   location: { city: "Kathmandu", country: "Nepal", countryCode: "NP" },

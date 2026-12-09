@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const guides = await getPublishedGuides();
   return [
     { url: site.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/shopify-app-developer`, changeFrequency: "monthly", priority: 0.9 },
     ...(guides.length
       ? [{ url: `${site.url}/guides`, changeFrequency: "weekly" as const, priority: 0.7 }]
       : []),

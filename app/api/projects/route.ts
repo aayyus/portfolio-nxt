@@ -192,3 +192,31 @@ export const DELETE = safeHandler(async (request: Request) => {
   revalidatePath("/");
   return NextResponse.json(updated);
 });
+
+/** Reorder: body is { order: string[] }, every project id exactly once, in the new order. */
+export const PUT = safeHandler(async (request: Request) => {
+  if (!isAdmin()) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const { order } = await request.json().catch(() => ({}));
+  const projects = await readJson<Project[]>("projects");
+  const byId = new Map(projects.map((p) => [p.id, p]));
+
+  if (
+    !Array.isArray(order) ||
+    order.length !== projects.length ||
+    new Set(order).size !== order.length ||
+    !order.every((id) => typeof id === "string" && byId.has(id))
+  ) {
+    return NextResponse.json(
+      { error: "The project list changed elsewhere — reload the page and try again." },
+      { status: 409 }
+    );
+  }
+
+  const updated = order.map((id: string) => byId.get(id)!);
+  await writeJson("projects", updated);
+  revalidatePath("/");
+  return NextResponse.json(updated);
+});

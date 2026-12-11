@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Reorder } from "framer-motion";
+import ProjectRow from "./ProjectRow";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -19,9 +21,6 @@ import {
   LuX,
   LuPencil,
   LuCheck,
-  LuChevronUp,
-  LuChevronDown,
-  LuGripVertical,
 } from "react-icons/lu";
 
 const inputCls =
@@ -163,6 +162,7 @@ export default function AdminDashboard({
         return;
       }
       setProjects(result.data);
+      savedOrder.current = result.data;
       cancelEditProject();
     } catch {
       setError("Couldn't reach the server — check your connection and try again.");
@@ -192,25 +192,44 @@ export default function AdminDashboard({
     setImageFile(null);
   }
 
-  // Index of the row being dragged, for drag-and-drop reordering
-  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  // The order last saved, so a failed save can put the list back
+  const savedOrder = useRef(initialProjects);
+
+  async function persistOrder(next: Project[]) {
+    if (next.map((p) => p.id).join() === savedOrder.current.map((p) => p.id).join()) return;
+    const saved = await call("/api/projects", "PUT", { order: next.map((p) => p.id) }, "reorder");
+    if (saved) {
+      savedOrder.current = saved;
+      setProjects(saved);
+    } else {
+      setProjects(savedOrder.current);
+    }
+  }
+
+  // Dropping a dragged row saves the order the list now shows. Read through a
+  // ref because the drag ends before React hands this closure the new list.
+  const projectsRef = useRef(projects);
+  projectsRef.current = projects;
+  function saveOrder() {
+    // Let the last onReorder land first
+    setTimeout(() => persistOrder(projectsRef.current), 0);
+  }
 
   /** Move a project from one position to another and save the new order. */
   async function moveProject(from: number, to: number) {
     if (to < 0 || to >= projects.length || from === to) return;
-    const previous = projects;
     const next = [...projects];
     const [moved] = next.splice(from, 1);
     next.splice(to, 0, moved);
     setProjects(next); // show it straight away
-    const saved = await call("/api/projects", "PUT", { order: next.map((p) => p.id) }, "reorder");
-    setProjects(saved ?? previous); // fall back if the save failed
+    await persistOrder(next);
   }
 
   async function deleteProject(id: string) {
     const updated = await call("/api/projects", "DELETE", { id }, `del-${id}`);
     if (updated) {
       setProjects(updated);
+      savedOrder.current = updated;
       if (editingProjectId === id) cancelEditProject();
     }
   }
@@ -431,100 +450,27 @@ export default function AdminDashboard({
             </button>
           </form>
 
-          <ul className="mt-4 space-y-2">
+          <Reorder.Group
+            axis="y"
+            values={projects}
+            onReorder={setProjects}
+            className="mt-4 space-y-2"
+          >
             {projects.map((p, i) => (
-              <li
+              <ProjectRow
                 key={p.id}
-                draggable={busy !== "reorder"}
-                onDragStart={(e) => {
-                  setDragIndex(i);
-                  e.dataTransfer.effectAllowed = "move";
-                }}
-                onDragOver={(e) => {
-                  if (dragIndex === null) return;
-                  e.preventDefault();
-                  e.dataTransfer.dropEffect = "move";
-                }}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  if (dragIndex !== null) moveProject(dragIndex, i);
-                  setDragIndex(null);
-                }}
-                onDragEnd={() => setDragIndex(null)}
-                className={`glass flex items-center justify-between gap-4 rounded-xl px-3 py-3 transition-opacity ${
-                  editingProjectId === p.id ? "ring-1 ring-green-400/50" : ""
-                } ${dragIndex === i ? "opacity-40" : ""} ${
-                  dragIndex !== null && dragIndex !== i ? "hover:ring-1 hover:ring-green-400/40" : ""
-                }`}
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <LuGripVertical
-                    aria-hidden
-                    className="h-4 w-4 shrink-0 cursor-grab text-white/30 active:cursor-grabbing"
-                  />
-                  <span className="w-6 shrink-0 text-center text-xs tabular-nums text-white/40">
-                    {i + 1}
-                  </span>
-                  <div className="flex shrink-0 flex-col">
-                    <button
-                      type="button"
-                      onClick={() => moveProject(i, i - 1)}
-                      disabled={i === 0 || busy === "reorder"}
-                      aria-label={`Move ${p.title} up`}
-                      className="grid h-5 w-7 place-items-center rounded text-white/40 transition-colors hover:bg-green-500/10 hover:text-green-300 disabled:opacity-20"
-                    >
-                      <LuChevronUp className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => moveProject(i, i + 1)}
-                      disabled={i === projects.length - 1 || busy === "reorder"}
-                      aria-label={`Move ${p.title} down`}
-                      className="grid h-5 w-7 place-items-center rounded text-white/40 transition-colors hover:bg-green-500/10 hover:text-green-300 disabled:opacity-20"
-                    >
-                      <LuChevronDown className="h-4 w-4" />
-                    </button>
-                  </div>
-                <div className="min-w-0">
-                  <p className="truncate font-semibold">
-                    {p.title}{" "}
-                    <span className="ml-2 rounded-full bg-green-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-green-300">
-                      {p.tag}
-                    </span>
-                  </p>
-                  <p className="truncate text-xs text-white/40">{p.link}</p>
-                </div>
-                </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  <div className="hidden items-center gap-2 text-white/40 sm:flex">
-                    {p.tech.map((t) => {
-                      const Icon = getIcon(t);
-                      return <Icon key={t} className="h-4 w-4" />;
-                    })}
-                  </div>
-                  <button
-                    onClick={() => startEditProject(p)}
-                    aria-label={`Edit ${p.title}`}
-                    className="grid h-9 w-9 place-items-center rounded-lg text-white/40 transition-colors hover:bg-green-500/10 hover:text-green-300"
-                  >
-                    <LuPencil className="h-4 w-4" />
-                  </button>
-                  <button
-                    onClick={() => deleteProject(p.id)}
-                    disabled={busy === `del-${p.id}`}
-                    aria-label={`Delete ${p.title}`}
-                    className="grid h-9 w-9 place-items-center rounded-lg text-white/40 transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50"
-                  >
-                    {busy === `del-${p.id}` ? (
-                      <LuLoader className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <LuTrash2 className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
-              </li>
+                p={p}
+                i={i}
+                total={projects.length}
+                busy={busy}
+                editing={editingProjectId === p.id}
+                onMove={moveProject}
+                onDragEnd={saveOrder}
+                onEdit={() => startEditProject(p)}
+                onDelete={() => deleteProject(p.id)}
+              />
             ))}
-          </ul>
+          </Reorder.Group>
         </section>
 
         {/* Skills */}

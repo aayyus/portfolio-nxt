@@ -8,7 +8,7 @@ export const site = {
   /** Search-result title: leads with the phrase people actually search for. */
   title: "Aayush Sharma — Freelance Shopify Developer & Shopify App Developer",
   description:
-    "Freelance Shopify developer based in Kathmandu, Nepal, working with brands worldwide, and maker of Croezy, an A/B testing app for Shopify. Theme development, store builds, Klaviyo email automation, Meta ads tracking and conversion rate optimisation.",
+    "Freelance Shopify developer based in Kathmandu, Nepal, working with brands worldwide, and maker of two Shopify apps: Croezy for A/B testing and Cartezy for bundles and upsells. Theme development, store builds, Klaviyo email automation, Meta ads tracking and conversion rate optimisation.",
   location: { city: "Kathmandu", country: "Nepal", countryCode: "NP" },
   wordmark: "aayush",
   email: "aayushat902@gmail.com",
@@ -68,6 +68,42 @@ export const app = {
   },
 };
 
+/**
+ * Cartezy, my second Shopify app. Every fact and figure here is taken from
+ * cartezy.store; update both together.
+ */
+export const cartezy = {
+  name: "Cartezy",
+  domain: "cartezy.store",
+  url: "https://cartezy.store/",
+  installUrl: "https://app.cartezy.store/",
+  category: "Bundles and upsells for Shopify",
+  intro:
+    "I designed and built Cartezy, a bundles and upsells app for Shopify. Quantity breaks, bundles, free gifts, cart goals and upsells that add the exact variant, stack with promo codes and show up on every packing slip.",
+  detail:
+    "Every item in a bundle goes into the cart in one request, or none of it does. Discounts are worked out live at checkout by a Shopify Function, and bundled items carry a visible Bundle line so the warehouse packs the right things.",
+  facts: [
+    "One flat price that never rises with your sales",
+    "Free plan, then $9.99 or $39.99 a month",
+    "Theme app blocks for Horizon, Dawn and other 2.0 themes",
+  ],
+  demo: {
+    product: "Everyday organic tee",
+    variant: "Washed black · M · $24.00",
+    tiers: [
+      { label: "1 tee", note: "Standard price", total: "$24.00", was: "" },
+      { label: "2 tees", note: "Save 10% · $21.60 each", total: "$43.20", was: "$48.00", popular: true },
+      { label: "3 tees", note: "Save 15% · $20.40 each", total: "$61.20", was: "$72.00" },
+    ],
+    goal: { text: "Add $26.00 for free shipping", progress: 24 / 50 },
+    cart: [
+      { name: "Everyday tee × 1", note: "Bundle: Tee 3-pack", price: "$24.00" },
+      { name: "Canvas tote", note: "Free gift", price: "Free" },
+    ],
+    alt: "Cartezy's bundle picker on a product page: one tee at $24, two for $43.20 saving 10%, three for $61.20 saving 15%, beside a cart with a free shipping goal and a free gift.",
+  },
+};
+
 /** The "What I do" section, and the services listed for search engines. */
 export const services = [
   {
@@ -102,7 +138,7 @@ export const navLinks = [
   { label: "work", href: "#work" },
   { label: "about", href: "#about" },
   { label: "services", href: "#services" },
-  { label: "app", href: "#app" },
+  { label: "apps", href: "#app" },
   { label: "stack", href: "#stack" },
   { label: "contact", href: "#contact" },
 ];

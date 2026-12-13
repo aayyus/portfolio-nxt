@@ -12,7 +12,7 @@ export default function About({
   const stats = [
     { value: String(projectCount), label: "Stores & sites shipped" },
     { value: String(skillCount), label: "Tools in the stack" },
-    { value: "1", label: "Shopify app of my own" },
+    { value: "2", label: "Shopify apps of my own" },
     { value: "8", label: "Kinds of A/B test in Croezy" },
   ];
 

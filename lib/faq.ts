@@ -26,7 +26,7 @@ export const faqs = [
   },
   {
     q: "Have you built a Shopify app?",
-    a: "Yes. I designed and built Croezy, an A/B testing app for Shopify stores that compares revenue per visitor between a control and a variant. It is in early access at croezy.store.",
+    a: "Yes, two. Croezy is an A/B testing app for Shopify stores that compares revenue per visitor between a control and a variant (croezy.store). Cartezy is a bundles and upsells app with quantity breaks, free gifts and cart goals that stack with promo codes (cartezy.store).",
   },
   {
     q: "How do I hire you for a Shopify project?",

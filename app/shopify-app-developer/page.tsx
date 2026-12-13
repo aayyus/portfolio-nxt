@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideShell } from "@/components/GuideChrome";
-import { app, site } from "@/lib/site";
+import { app, cartezy, site } from "@/lib/site";
 
 const title = "Shopify App Developer — custom and public Shopify apps";
 const description =
-  "Aayush Sharma is a freelance Shopify app developer and the maker of Croezy, an A/B testing app for Shopify. Custom apps, theme app extensions and integrations for Shopify stores.";
+  "Aayush Sharma is a freelance Shopify app developer and the maker of Croezy (A/B testing) and Cartezy (bundles and upsells). Custom apps, theme app extensions and integrations for Shopify stores.";
 
 export const metadata: Metadata = {
   title,
@@ -27,6 +27,10 @@ const builds = [
   {
     title: "Testing and analytics features",
     text: "Experiments, tracking and reporting built on Shopify's data, from the work on Croezy: splitting traffic, counting orders per group and reading the result.",
+  },
+  {
+    title: "Bundles, upsells and checkout discounts",
+    text: "Quantity breaks, bundles and gifts priced by Shopify Functions at checkout, from the work on Cartezy: discounts that stack with promo codes and orders your warehouse can pack.",
   },
   {
     title: "Integrations",
@@ -56,12 +60,12 @@ export default function AppDeveloperPage() {
         <header className="border-b border-ink/40 px-4 pb-12 pt-16 md:px-10 md:pt-24">
           <p className="label opacity-70">Shopify app development</p>
           <h1 className="mt-5 text-4xl font-bold leading-[1.02] tracking-[-0.04em] md:text-6xl">
-            Shopify app developer, and maker of {app.name}
+            Shopify app developer, and maker of {app.name} and {cartezy.name}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed opacity-80 md:text-xl">
             I&apos;m {site.name}, a freelance Shopify developer in {site.location.city},{" "}
-            {site.location.country}. Besides themes and store builds, I build Shopify apps: my own,{" "}
-            {app.name}, is an A/B testing app for Shopify stores.
+            {site.location.country}. Besides themes and store builds, I build Shopify apps. Two of
+            my own are live: {app.name} for A/B testing and {cartezy.name} for bundles and upsells.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -70,34 +74,40 @@ export default function AppDeveloperPage() {
             >
               Email me about an app
             </a>
-            <a
-              href={app.url}
-              target="_blank"
-              rel="noreferrer"
-              className="label inline-flex h-11 items-center border border-ink px-5 transition-colors hover:bg-ink hover:text-paper"
-            >
-              See {app.domain} ↗
-            </a>
+            {[app, cartezy].map((a) => (
+              <a
+                key={a.domain}
+                href={a.url}
+                target="_blank"
+                rel="noreferrer"
+                className="label inline-flex h-11 items-center border border-ink px-5 transition-colors hover:bg-ink hover:text-paper"
+              >
+                See {a.domain} ↗
+              </a>
+            ))}
           </div>
         </header>
 
-        <section className="border-b border-ink/40 px-4 py-12 md:px-10 md:py-16">
-          <p className="label opacity-70">Case study</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
-            {app.name}: an A/B testing app for Shopify
-          </h2>
-          <div className="mt-6 space-y-5 text-lg leading-relaxed">
-            <p>{app.intro}</p>
-            <p className="opacity-80">{app.detail}</p>
-          </div>
-          <ul className="mt-8 border-t border-ink/40">
-            {app.facts.map((fact) => (
-              <li key={fact} className="border-b border-ink/40 py-3">
-                {fact}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {[
+          { a: app, heading: `${app.name}: an A/B testing app for Shopify` },
+          { a: cartezy, heading: `${cartezy.name}: bundles and upsells for Shopify` },
+        ].map(({ a, heading }) => (
+          <section key={a.domain} className="border-b border-ink/40 px-4 py-12 md:px-10 md:py-16">
+            <p className="label opacity-70">Case study</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{heading}</h2>
+            <div className="mt-6 space-y-5 text-lg leading-relaxed">
+              <p>{a.intro}</p>
+              <p className="opacity-80">{a.detail}</p>
+            </div>
+            <ul className="mt-8 border-t border-ink/40">
+              {a.facts.map((fact) => (
+                <li key={fact} className="border-b border-ink/40 py-3">
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
         <section className="border-b border-ink/40">
           <h2 className="px-4 pt-12 text-3xl font-semibold tracking-[-0.03em] md:px-10 md:pt-16 md:text-4xl">

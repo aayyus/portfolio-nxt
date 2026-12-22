@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import App from "./components/App";
 import Services from "./components/Services";
 import { getPublishedGuides } from "@/lib/guides";
@@ -14,7 +15,7 @@ import CursorGlow from "./components/CursorGlow";
 import SmoothScroll from "./components/SmoothScroll";
 import Intro from "./components/Intro";
 import MotionPrefs from "./components/MotionPrefs";
-import { app, cartezy, services, site, socials } from "@/lib/site";
+import { app, cartezy, ravers, services, site, socials } from "@/lib/site";
 import { readJson } from "@/lib/storage";
 import type { Project, Skill } from "@/lib/types";
 import fallbackProjects from "@/data/projects.json";
@@ -23,6 +24,10 @@ import fallbackSkills from "@/data/skills.json";
 // Served as a cached static page. Saving in the admin panel refreshes it
 // immediately (the API routes call revalidatePath); this hourly refresh is
 // only a safety net.
+// Only the homepage is canonical at "/"; set here, not in the root layout,
+// so 404 pages don't claim to be the homepage
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export const revalidate = 3600;
 
 /** Live data, or the copy bundled with the build if the database is down —
@@ -98,6 +103,16 @@ export default async function page() {
         description: cartezy.intro,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Shopify",
+        author: { "@id": `${site.url}/#person` },
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${site.url}/#ravers`,
+        name: ravers.name,
+        url: ravers.url,
+        description: ravers.intro,
+        applicationCategory: "EntertainmentApplication",
+        operatingSystem: "Web",
         author: { "@id": `${site.url}/#person` },
       },
       {

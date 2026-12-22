@@ -81,10 +81,10 @@ export default function Intro() {
                   <Logo className="h-8 w-8" />
                   {site.wordmark}.
                 </span>
-                <span className="label opacity-70">{site.roles[0]}</span>
+                <span className="label opacity-80">{site.roles[0]}</span>
               </div>
               <div className="flex items-end justify-between gap-4">
-                <span className="label opacity-70">Portfolio © {new Date().getFullYear()}</span>
+                <span className="label opacity-80">Portfolio © {new Date().getFullYear()}</span>
                 <span className="display-title tabular-nums text-[clamp(5rem,18vw,14rem)]">
                   {String(count).padStart(3, "0")}
                 </span>

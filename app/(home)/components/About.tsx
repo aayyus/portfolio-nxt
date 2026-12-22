@@ -51,7 +51,7 @@ export default function About({
                   i < 2 && "border-b border-ink/40"
                 )}
               >
-                <span className="label tabular-nums opacity-50">
+                <span className="label tabular-nums opacity-75">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <Reveal delay={i * 0.08}>

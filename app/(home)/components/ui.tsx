@@ -51,7 +51,7 @@ export function SectionTitle({
         className
       )}
     >
-      <p className="label opacity-70">{eyebrow}</p>
+      <p className="label opacity-80">{eyebrow}</p>
       {/* The h2 (always visible) watches for scroll, not the word inside it:
           the word starts pushed below the clip, so observing it directly can
           read as never-in-view. Bottom padding leaves room for descenders. */}

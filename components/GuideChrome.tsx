@@ -44,7 +44,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
   return (
     <article className="mx-auto max-w-3xl border-x border-ink/40">
       <header className="border-b border-ink/40 px-4 pb-10 pt-16 md:px-10 md:pt-24">
-        <p className="label opacity-70">
+        <p className="label opacity-80">
           <Link href="/guides" className="hover:underline">
             Guides
           </Link>{" "}
@@ -67,7 +67,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
       </div>
 
       <aside className="border-t border-ink/40 bg-ink px-4 py-12 text-paper md:px-10">
-        <p className="label opacity-70">Need a hand?</p>
+        <p className="label opacity-80">Need a hand?</p>
         <p className="mt-4 max-w-xl text-2xl font-medium leading-snug tracking-[-0.02em] md:text-3xl">
           I can set this up on your Shopify store for you.
         </p>

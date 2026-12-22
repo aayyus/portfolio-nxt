@@ -23,7 +23,7 @@ export default async function GuidesPage() {
   return (
     <div className="mx-auto max-w-3xl border-x border-ink/40">
       <header className="border-b border-ink/40 px-4 pb-8 pt-16 md:px-10 md:pt-24">
-        <p className="label opacity-70">Notes from the work</p>
+        <p className="label opacity-80">Notes from the work</p>
         <h1 className="display-title mt-3 pb-[0.2em] text-[clamp(3.5rem,10vw,6rem)]">guides.</h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed opacity-80">{description}</p>
       </header>

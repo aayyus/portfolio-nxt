@@ -70,7 +70,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(dark ? "light" : "dark")}
-      aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
+      aria-label={`${dark ? "Dark" : "Light"}: switch to ${dark ? "light" : "dark"} mode`}
       className="label group/roll flex h-full items-center gap-2 px-4 transition-colors duration-300 hover:bg-ink hover:text-paper"
     >
       <RollText>{dark ? "Dark" : "Light"}</RollText>

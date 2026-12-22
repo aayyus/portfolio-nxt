@@ -45,7 +45,7 @@ export default function Contact({ showGuides = false }: { showGuides?: boolean }
                     rel={external ? "noreferrer" : undefined}
                     className="group group/roll flex items-center justify-between gap-4 p-4 transition-colors duration-300 hover:bg-ink hover:text-paper md:px-6 md:py-5"
                   >
-                    <RollText className="label opacity-70 group-hover:opacity-100">{link.label}</RollText>
+                    <RollText className="label opacity-80 group-hover:opacity-100">{link.label}</RollText>
                     <span className="truncate text-sm">
                       {link.value}{" "}
                       <span className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">

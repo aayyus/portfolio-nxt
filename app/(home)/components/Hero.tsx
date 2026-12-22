@@ -185,7 +185,7 @@ export default function Hero({ skills }: { skills: Skill[] }) {
     <section id="top" className="flex flex-col border-b border-ink/40 md:min-h-[calc(100svh-4rem)]">
       <div className="grid flex-1 grid-cols-4 md:grid-cols-12">
         <div className="relative col-span-4 flex min-h-[22rem] items-center justify-center overflow-hidden border-b border-ink/40 md:col-span-8 md:min-h-[26rem] md:border-b-0 md:border-r">
-          <span className="label absolute left-4 top-4 opacity-60">
+          <span className="label absolute left-4 top-4 opacity-75">
             Stack / {String(skills.length).padStart(2, "0")} tools
           </span>
           <span className="label absolute bottom-4 right-4 hidden opacity-40 md:block">

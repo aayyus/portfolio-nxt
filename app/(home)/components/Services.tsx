@@ -25,7 +25,7 @@ export default function Services() {
               )}
             >
               <span className="flex items-start justify-between">
-                <span className="label tabular-nums opacity-50">
+                <span className="label tabular-nums opacity-75">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {React.createElement(ICONS[i] ?? LuTrendingUp, {

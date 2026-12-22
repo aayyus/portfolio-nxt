@@ -58,7 +58,7 @@ export default function AppDeveloperPage() {
       />
       <div className="mx-auto max-w-4xl border-x border-ink/40">
         <header className="border-b border-ink/40 px-4 pb-12 pt-16 md:px-10 md:pt-24">
-          <p className="label opacity-70">Shopify app development</p>
+          <p className="label opacity-80">Shopify app development</p>
           <h1 className="mt-5 text-4xl font-bold leading-[1.02] tracking-[-0.04em] md:text-6xl">
             Shopify app developer, and maker of {app.name} and {cartezy.name}
           </h1>
@@ -93,7 +93,7 @@ export default function AppDeveloperPage() {
           { a: cartezy, heading: `${cartezy.name}: bundles and upsells for Shopify` },
         ].map(({ a, heading }) => (
           <section key={a.domain} className="border-b border-ink/40 px-4 py-12 md:px-10 md:py-16">
-            <p className="label opacity-70">Case study</p>
+            <p className="label opacity-80">Case study</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{heading}</h2>
             <div className="mt-6 space-y-5 text-lg leading-relaxed">
               <p>{a.intro}</p>

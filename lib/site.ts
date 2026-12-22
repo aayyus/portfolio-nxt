@@ -9,6 +9,9 @@ export const site = {
   title: "Aayush Sharma — Freelance Shopify Developer & Shopify App Developer",
   description:
     "Freelance Shopify developer based in Kathmandu, Nepal, working with brands worldwide, and maker of two Shopify apps: Croezy for A/B testing and Cartezy for bundles and upsells. Theme development, store builds, Klaviyo email automation, Meta ads tracking and conversion rate optimisation.",
+  /** Short version for search results, which cut off after about 155 characters */
+  metaDescription:
+    "Freelance Shopify developer in Kathmandu, Nepal, and maker of the Croezy and Cartezy Shopify apps. Themes, store builds, Klaviyo email and conversion work.",
   location: { city: "Kathmandu", country: "Nepal", countryCode: "NP" },
   wordmark: "aayush",
   email: "aayushat902@gmail.com",
@@ -101,6 +104,64 @@ export const cartezy = {
       { name: "Canvas tote", note: "Free gift", price: "Free" },
     ],
     alt: "Cartezy's bundle picker on a product page: one tee at $24, two for $43.20 saving 10%, three for $61.20 saving 15%, beside a cart with a free shipping goal and a free gift.",
+  },
+};
+
+/**
+ * Ravers, an event ticketing web app for Australia. Facts come from the
+ * project's own README and CLAUDE.md. It is live in demo mode only: no real
+ * payments, no events listed. Keep that honest when editing.
+ */
+export const ravers = {
+  name: "Ravers",
+  domain: "eventravers.vercel.app",
+  url: "https://eventravers.vercel.app/",
+  category: "Event ticketing for Australia",
+  intro:
+    "I designed and built Ravers, an event discovery and ticketing marketplace for Australia. People browse what's on by city, buy tickets and get a QR code. Organisers publish events, sell tickets and scan people in at the door.",
+  detail:
+    "The front end is React and TypeScript, with public pages rendered on the server so search engines can read them. Behind it is a NestJS API on PostgreSQL and Redis, built for Stripe Connect payouts, with tickets held during checkout, signed QR codes, a door scanner that works offline, refunds and an admin console.",
+  facts: [
+    "Live in demo mode: no real payments are taken and no events are listed yet",
+    "Eight Australian cities, 14 categories, prices in AUD",
+    "NestJS, PostgreSQL, Redis and Stripe Connect behind a React front end",
+  ],
+  demo: {
+    city: "Sydney",
+    cities: ["Sydney", "Melbourne", "Brisbane", "Perth"],
+    categories: ["Music", "Nightlife", "Food", "Classes"],
+    event: "Sample event: Friday supper club",
+    when: "Fri 8 pm · Surry Hills",
+    tickets: [
+      { label: "Early bird", price: "$25.00", left: "Sold out" },
+      { label: "General admission", price: "$35.00", left: "Selected" },
+    ],
+    alt: "A sample Ravers screen: the What's on in Sydney page beside an event's ticket picker and a QR ticket. Sample data, not a real event.",
+  },
+};
+
+/**
+ * FitLens, a personal phone app for medicines, food and health readings.
+ * Facts come from HOW-I-BUILT-FITLENS.md. It is not in an app store, so
+ * there is no link. Never show real health data; the screen uses samples
+ * and makes no medical claims.
+ */
+export const fitlens = {
+  name: "FitLens",
+  domain: "",
+  url: "",
+  category: "Medicines, food and health app",
+  intro:
+    "I designed and built FitLens, a phone app that keeps my medicines, food and health readings in one place. Scan a prescription or a food label, or just say what you ate, and it keeps the record.",
+  detail:
+    "It is built with React Native and Expo on a Node.js server, with a MySQL database on TiDB Cloud backed up every night. Google Cloud Vision and Tesseract read the text in photos, Gemini turns it into medicine schedules and food entries, and reminders run on the phone so they work without internet.",
+  facts: [
+    "A personal app I use myself; it is not in an app store",
+    "One scan button that tells a prescription from a food label, a meal or a lab report",
+    "Voice logging: say \"log 2 glasses of water\" and it is recorded",
+  ],
+  demo: {
+    alt: "A sample FitLens screen with made-up data: today's medicine reminders, food totals against daily goals, water glasses and a voice entry. Not real health data.",
   },
 };
 

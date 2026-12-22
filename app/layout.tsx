@@ -12,7 +12,7 @@ const title = site.title;
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: `%s — ${site.name}` },
-  description: site.description,
+  description: site.metaDescription,
   authors: { name: site.name },
   keywords: [
     "Shopify developer",
@@ -30,15 +30,14 @@ export const metadata: Metadata = {
     "CRO",
     "e-commerce",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     title,
-    description: site.description,
+    description: site.metaDescription,
     url: "/",
     siteName: site.name,
     type: "website",
   },
-  twitter: { card: "summary_large_image", title, description: site.description },
+  twitter: { card: "summary_large_image", title, description: site.metaDescription },
 };
 
 export const viewport: Viewport = {

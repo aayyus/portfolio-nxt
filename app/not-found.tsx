@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col justify-between bg-paper p-4 text-ink md:p-6">
-      <p className="label opacity-70">Error 404</p>
+      <p className="label opacity-80">Error 404</p>
       <div>
         <h1 className="display-title text-[clamp(5rem,22vw,16rem)]">lost.</h1>
         <p className="mt-6 max-w-md text-lg leading-relaxed">

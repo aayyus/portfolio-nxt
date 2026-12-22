@@ -14,10 +14,10 @@ export function GuideShell({ children }: { children: React.ReactNode }) {
           {site.wordmark}.
         </Link>
         <nav className="label flex items-center gap-5 md:gap-8">
-          <Link href="/#work" className="hidden opacity-70 hover:opacity-100 sm:inline">
+          <Link href="/#work" className="hidden opacity-80 hover:opacity-100 sm:inline">
             Work
           </Link>
-          <Link href="/guides" className="opacity-70 hover:opacity-100">
+          <Link href="/guides" className="opacity-80 hover:opacity-100">
             Guides
           </Link>
           <a

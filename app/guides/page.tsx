@@ -34,7 +34,7 @@ export default async function GuidesPage() {
               href={`/guides/${guide.slug}`}
               className="group block px-4 py-8 transition-colors duration-300 hover:bg-ink hover:text-paper md:px-10"
             >
-              <p className="label tabular-nums opacity-60">
+              <p className="label tabular-nums opacity-75">
                 {String(i + 1).padStart(2, "0")} / {formatDate(guide.date)}
               </p>
               <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] md:text-3xl">

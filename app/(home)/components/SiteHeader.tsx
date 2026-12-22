@@ -132,7 +132,7 @@ function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) 
                   <span className="display-title pb-[0.08em] text-[clamp(3rem,11vw,7.5rem)] transition-transform duration-500 group-hover:translate-x-4">
                     {link.label}.
                   </span>
-                  <span className="label tabular-nums opacity-60">
+                  <span className="label tabular-nums opacity-75">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </motion.a>

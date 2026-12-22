@@ -49,7 +49,7 @@ function AppScreen() {
               )}
             >
               <p className="truncate text-sm font-medium">{test.name}</p>
-              <p className="mt-1.5 flex justify-between text-xs opacity-70">
+              <p className="mt-1.5 flex justify-between text-xs opacity-80">
                 <span>{test.kind}</span>
                 <span>{test.status}</span>
               </p>
@@ -113,7 +113,7 @@ function AppScreen() {
                 {funnel.map((row) => (
                   <tr key={row.step} className="border-b border-ink/20">
                     <td className="py-2.5">{row.step}</td>
-                    <td className="py-2.5 text-right opacity-70">{row.a}</td>
+                    <td className="py-2.5 text-right opacity-80">{row.a}</td>
                     <td className="py-2.5 text-right font-semibold">{row.b}</td>
                   </tr>
                 ))}
@@ -140,7 +140,7 @@ function CartezyScreen() {
       <div className="p-4 md:border-r md:border-ink/40 md:p-7">
         <p className="label opacity-75">Product page</p>
         <p className="mt-2.5 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{demo.product}</p>
-        <p className="mt-1.5 text-sm opacity-70">{demo.variant}</p>
+        <p className="mt-1.5 text-sm opacity-80">{demo.variant}</p>
 
         <p className="label mt-7 opacity-75">Bundle &amp; save</p>
         <div className="mt-3 space-y-2">
@@ -176,7 +176,7 @@ function CartezyScreen() {
                   </span>
                   <span>
                     <span className="block font-medium">{tier.label}</span>
-                    <span className="block text-xs opacity-70">{tier.note}</span>
+                    <span className="block text-xs opacity-80">{tier.note}</span>
                   </span>
                 </span>
                 <span className="text-right tabular-nums">
@@ -264,7 +264,7 @@ function RaversScreen() {
       <div className="hidden border-t border-ink/40 p-4 md:block md:border-t-0 md:p-7">
         <p className="label opacity-75">Sample event</p>
         <p className="mt-2.5 text-xl font-semibold tracking-[-0.02em]">{demo.event.replace("Sample event: ", "")}</p>
-        <p className="mt-1 text-sm opacity-70">{demo.when}</p>
+        <p className="mt-1 text-sm opacity-80">{demo.when}</p>
         <ul className="mt-5 space-y-2">
           {demo.tickets.map((t) => {
             const on = t.left === "Selected";
@@ -273,12 +273,12 @@ function RaversScreen() {
                 key={t.label}
                 className={cn(
                   "flex items-center justify-between border px-4 py-3 text-sm",
-                  on ? "border-ink bg-ink text-paper" : "border-ink/30 opacity-50"
+                  on ? "border-ink bg-ink text-paper" : "border-ink/30 opacity-75"
                 )}
               >
                 <span>
                   <span className="block font-medium">{t.label}</span>
-                  <span className="block text-xs opacity-70">{t.left}</span>
+                  <span className="block text-xs opacity-80">{t.left}</span>
                 </span>
                 <span className="font-semibold tabular-nums">{t.price}</span>
               </li>
@@ -350,7 +350,7 @@ function FitLensScreen() {
             <div key={f.label}>
               <p className="flex justify-between text-xs">
                 <span>{f.label}</span>
-                <span className="tabular-nums opacity-70">
+                <span className="tabular-nums opacity-80">
                   {f.now.toLocaleString("en")}
                   {f.unit} / {f.goal.toLocaleString("en")}
                   {f.unit}
@@ -377,7 +377,7 @@ function FitLensScreen() {
         </div>
 
         <div className="mt-5 rounded-2xl bg-ink px-4 py-3 text-paper">
-          <p className="label text-[0.55rem] opacity-70">Voice</p>
+          <p className="label text-[0.55rem] opacity-80">Voice</p>
           <p className="mt-1 text-sm">&ldquo;Log 2 glasses of water&rdquo;</p>
         </div>
         <div className="mx-auto mt-4 grid h-12 w-12 place-items-center rounded-full border-2 border-ink text-xs font-semibold">
@@ -440,7 +440,7 @@ export default function App() {
               <span className="text-2xl font-semibold tracking-[-0.04em] md:text-3xl">
                 {a.name.toLowerCase()}.
               </span>
-              <span className="label hidden text-[0.6rem] opacity-70 sm:inline">{a.category}</span>
+              <span className="label hidden text-[0.6rem] opacity-80 sm:inline">{a.category}</span>
             </button>
           ))}
         </div>

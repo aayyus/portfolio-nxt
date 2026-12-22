@@ -105,7 +105,7 @@ function Orbit({ skills }: { skills: Skill[] }) {
     <div className="orbit-stage relative shrink-0" style={{ width: R * 2, height: R * 2 }}>
       <div className="absolute inset-0 rounded-full border border-ink/40" />
       <div className="absolute inset-[24%] grid place-items-center rounded-full border border-dashed border-ink/30">
-        <p className="label text-center leading-relaxed opacity-60">
+        <p className="label text-center leading-relaxed opacity-75">
           Shopify
           <br />
           360°

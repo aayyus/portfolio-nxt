@@ -34,6 +34,14 @@ export const app = {
   domain: "croezy.store",
   url: "https://www.croezy.store/",
   category: "A/B testing app for Shopify",
+  /** A real screenshot from a development store (public/apps) */
+  shot: {
+    src: "/apps/croezy.jpg",
+    width: 1568,
+    height: 721,
+    address: "Croezy · Shopify admin",
+    alt: "Croezy's test list inside Shopify admin on a development store: draft redirect, upsell, checkout, content, offer and price tests, and one running headline test.",
+  },
   intro:
     "I designed and built Croezy, an A/B testing app for Shopify stores. It shows half a store's shoppers the control and half a variant, then says which one earned more per visitor.",
   detail:
@@ -81,6 +89,13 @@ export const cartezy = {
   url: "https://cartezy.store/",
   installUrl: "https://app.cartezy.store/",
   category: "Bundles and upsells for Shopify",
+  shot: {
+    src: "/apps/cartezy.png",
+    width: 1600,
+    height: 764,
+    address: "Cartezy · Shopify admin",
+    alt: "Cartezy's offer editor: a quantity breaks offer with its headline and products on the left and a live preview of Single, Duo and Trio tiers on the right.",
+  },
   intro:
     "I designed and built Cartezy, a bundles and upsells app for Shopify. Quantity breaks, bundles, free gifts, cart goals and upsells that add the exact variant, stack with promo codes and show up on every packing slip.",
   detail:
@@ -117,6 +132,13 @@ export const ravers = {
   domain: "eventravers.vercel.app",
   url: "https://eventravers.vercel.app/",
   category: "Event ticketing web app",
+  shot: {
+    src: "/apps/ravers.jpg",
+    width: 1440,
+    height: 900,
+    address: "eventravers.vercel.app",
+    alt: "The Ravers home page: What's on in Sydney, a search bar, and fourteen event categories from Music to Classes.",
+  },
   intro:
     "I designed and built Ravers, an event discovery and ticketing marketplace for Australia. People browse what's on by city, buy tickets and get a QR code. Organisers publish events, sell tickets and scan people in at the door.",
   detail:

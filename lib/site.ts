@@ -116,7 +116,7 @@ export const ravers = {
   name: "Ravers",
   domain: "eventravers.vercel.app",
   url: "https://eventravers.vercel.app/",
-  category: "Event ticketing for Australia",
+  category: "Event ticketing web app",
   intro:
     "I designed and built Ravers, an event discovery and ticketing marketplace for Australia. People browse what's on by city, buy tickets and get a QR code. Organisers publish events, sell tickets and scan people in at the door.",
   detail:
@@ -150,7 +150,7 @@ export const fitlens = {
   name: "FitLens",
   domain: "",
   url: "",
-  category: "Medicines, food and health app",
+  category: "Health tracking mobile app",
   intro:
     "I designed and built FitLens, a phone app that keeps my medicines, food and health readings in one place. Scan a prescription or a food label, or just say what you ate, and it keeps the record.",
   detail:

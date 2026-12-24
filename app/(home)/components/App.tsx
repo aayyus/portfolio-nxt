@@ -7,103 +7,80 @@ import { cn } from "@/lib/utils";
 import { app, cartezy, fitlens, ravers } from "@/lib/site";
 import { EASE, Frame, SectionTitle, Stage, WindowFrame } from "./ui";
 
-/**
- * FitLens' home screen in a phone outline, with made-up sample values. No
- * real health data, and nothing here gives medical advice.
- */
+const FITLENS_SHOTS = [
+  {
+    src: "/apps/fitlens-1.jpg",
+    alt: "FitLens home screen: food today, steps, the assistant and today's medicine doses",
+  },
+  {
+    src: "/apps/fitlens-2.jpg",
+    alt: "FitLens food screen: calories, macros, sugar, salt and minerals eaten today",
+  },
+  {
+    src: "/apps/fitlens-3.jpg",
+    alt: "FitLens health screen: steps today, the last 7 days and water glasses",
+  },
+  {
+    src: "/apps/fitlens-4.jpg",
+    alt: "FitLens checking a photo estimate: french fries, ketchup and mayonnaise with grams and portion buttons",
+  },
+];
+
+/** FitLens screenshots in a phone outline, rotating every few seconds. */
 function FitLensScreen() {
-  const meds = [
-    { name: "Vitamin D", time: "8:00 am", done: true },
-    { name: "Omega-3", time: "2:00 pm", done: false },
-  ];
-  const food = [
-    { label: "Calories", now: 1240, goal: 2000, unit: "" },
-    { label: "Protein", now: 48, goal: 70, unit: " g" },
-    { label: "Salt", now: 3.1, goal: 5, unit: " g" },
-  ];
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const t = setInterval(
+      () => setI((n) => (n + 1) % FITLENS_SHOTS.length),
+      3500,
+    );
+    return () => clearInterval(t);
+  }, [paused]);
+
   return (
     <div
-      className="flex justify-center py-2 md:py-4"
-      role="img"
-      aria-label={fitlens.demo.alt}
+      className="flex flex-col items-center gap-5 py-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
-      <div className="w-[min(100%,20rem)] overflow-hidden rounded-[2.2rem] border-[6px] border-ink bg-paper p-4 shadow-[0_32px_64px_-32px_rgb(var(--ink)/0.55)]">
-        <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-ink/80" />
-        <p className="flex items-baseline justify-between">
-          <span className="text-xl font-semibold tracking-[-0.03em]">
-            Today
-          </span>
-          <span className="label text-[0.55rem] opacity-75">Sample data</span>
-        </p>
-
-        <p className="label mt-4 text-[0.6rem] opacity-75">Medicines</p>
-        <ul className="mt-2 border-t border-ink/30">
-          {meds.map((m) => (
-            <li
-              key={m.name}
-              className="flex items-center justify-between border-b border-ink/20 py-2 text-sm"
-            >
-              <span>
-                <span className="block font-medium">{m.name}</span>
-                <span className="block text-xs opacity-75">{m.time}</span>
-              </span>
-              <span
-                className={cn(
-                  "grid h-5 w-5 place-items-center rounded-full border text-[0.65rem]",
-                  m.done ? "border-ink bg-ink text-paper" : "border-ink/50",
-                )}
-              >
-                {m.done ? "✓" : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <p className="label mt-4 text-[0.6rem] opacity-75">Food</p>
-        <div className="mt-2 space-y-2.5">
-          {food.map((f) => (
-            <div key={f.label}>
-              <p className="flex justify-between text-xs">
-                <span>{f.label}</span>
-                <span className="tabular-nums opacity-80">
-                  {f.now.toLocaleString("en")}
-                  {f.unit} / {f.goal.toLocaleString("en")}
-                  {f.unit}
-                </span>
-              </p>
-              <div className="mt-1 h-1.5 w-full bg-ink/15">
-                <motion.div
-                  className="h-full bg-ink"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${(f.now / f.goal) * 100}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <p className="label mt-4 text-[0.6rem] opacity-75">Water</p>
-        <div className="mt-2 flex gap-1.5" aria-hidden>
-          {Array.from({ length: 8 }, (_, i) => (
+      <div className="relative aspect-[924/1880] w-[min(78vw,300px)] overflow-hidden rounded-[2.5rem] border-[6px] border-ink bg-paper shadow-xl">
+        {FITLENS_SHOTS.map((s, n) => (
+          <Image
+            key={s.src}
+            src={s.src}
+            alt={s.alt}
+            fill
+            sizes="300px"
+            quality={90}
+            aria-hidden={n !== i}
+            className={cn(
+              "object-cover transition-opacity duration-700",
+              n === i ? "opacity-100" : "opacity-0",
+            )}
+          />
+        ))}
+      </div>
+      <div className="flex gap-2" aria-label="FitLens screens">
+        {FITLENS_SHOTS.map((s, n) => (
+          <button
+            key={s.src}
+            type="button"
+            aria-label={`Show screen ${n + 1} of ${FITLENS_SHOTS.length}`}
+            aria-current={n === i}
+            onClick={() => setI(n)}
+            className="grid h-6 w-6 place-items-center"
+          >
             <span
-              key={i}
               className={cn(
-                "h-5 flex-1 border border-ink/50",
-                i < 5 && "bg-ink/70",
+                "block h-2 rounded-full bg-ink transition-all",
+                n === i ? "w-6" : "w-2 opacity-40",
               )}
             />
-          ))}
-        </div>
-
-        <div className="mt-5 rounded-2xl bg-ink px-4 py-3 text-paper">
-          <p className="label text-[0.55rem] opacity-80">Voice</p>
-          <p className="mt-1 text-sm">&ldquo;Log 2 glasses of water&rdquo;</p>
-        </div>
-        <div className="mx-auto mt-4 grid h-12 w-12 place-items-center rounded-full border-2 border-ink text-xs font-semibold">
-          Scan
-        </div>
+          </button>
+        ))}
       </div>
     </div>
   );

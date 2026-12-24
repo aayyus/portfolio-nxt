@@ -187,7 +187,7 @@ export const fitlens = {
     "Voice logging: say \"log 2 glasses of water\" and it is recorded",
   ],
   demo: {
-    alt: "A sample FitLens screen with made-up data: today's medicine reminders, food totals against daily goals, water glasses and a voice entry. Not real health data.",
+    alt: "FitLens screenshots: home, food, health and a photo estimate.",
   },
 };
 

@@ -121,19 +121,92 @@ function PromoVideo({
     return () => io.disconnect();
   }, [src]);
 
+  const [muted, setMuted] = useState(true);
+  const box = useRef<HTMLDivElement>(null);
+
+  const toggleSound = () => {
+    const video = ref.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+    if (!video.muted && video.paused) video.play().catch(() => {});
+  };
+
+  const fullScreen = () => {
+    const video = ref.current as
+      (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    if (!video) return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (video.requestFullscreen) video.requestFullscreen();
+    else video.webkitEnterFullscreen?.();
+  };
+
+  const btn =
+    "grid h-9 w-9 place-items-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+
   return (
-    <video
-      ref={ref}
-      src={src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      controls={still}
-      aria-label={label}
-      className="block aspect-video h-auto w-full bg-ink/10"
-    />
+    <div ref={box} className="relative">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        controls={still}
+        aria-label={label}
+        className="block aspect-video h-auto w-full bg-ink/10"
+      />
+      <div className="absolute right-3 top-3 flex gap-2">
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={muted ? "Turn sound on" : "Turn sound off"}
+          aria-pressed={!muted}
+          className={btn}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" />
+            {muted ? (
+              <path d="m16 9 5 6m0-6-5 6" />
+            ) : (
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+            )}
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={fullScreen}
+          aria-label="Watch full screen"
+          className={btn}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+          </svg>
+        </button>
+      </div>
+    </div>
   );
 }
 

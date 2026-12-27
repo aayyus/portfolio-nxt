@@ -51,7 +51,7 @@ function WorldClock() {
           <span key={city} className="flex items-center whitespace-nowrap">
             <span className={cn("px-2 py-1.5", home && "bg-ink font-bold text-paper")}>
               {city} <span className="tabular-nums">{time}</span>{" "}
-              <span className={home ? undefined : "opacity-50"}>{zone}</span>
+              <span className={home ? undefined : "opacity-75"}>{zone}</span>
             </span>
             <span className="px-3 opacity-40">/</span>
           </span>

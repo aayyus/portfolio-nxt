@@ -19,9 +19,15 @@ function WorldClock() {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    setNow(new Date());
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
+    // Hours and minutes only, so it re-renders once a minute, not every second
+    let id: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const d = new Date();
+      setNow(d);
+      id = setTimeout(tick, 60_000 - d.getSeconds() * 1000 - d.getMilliseconds());
+    };
+    tick();
+    return () => clearTimeout(id);
   }, []);
 
   const formatters = useMemo(
@@ -31,7 +37,6 @@ function WorldClock() {
           timeZone: tz,
           hour: "2-digit",
           minute: "2-digit",
-          second: "2-digit",
           hour12: false,
         }),
         zone: new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }),
@@ -43,7 +48,7 @@ function WorldClock() {
     <Marquee className="label w-full" seconds={clocks.length * 6}>
       {clocks.map(({ city }, i) => {
         const home = city === site.homeCity;
-        const time = now ? formatters[i].time.format(now) : "--:--:--";
+        const time = now ? formatters[i].time.format(now) : "--:--";
         const zone = now
           ? formatters[i].zone.formatToParts(now).find((p) => p.type === "timeZoneName")?.value
           : "";

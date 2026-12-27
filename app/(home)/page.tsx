@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import App from "./components/App";
+import dynamic from "next/dynamic";
+// Below the fold: split into their own chunks so the first screen loads less script
+const App = dynamic(() => import("./components/App"));
+const Works = dynamic(() => import("./components/Works"));
+const CursorGlow = dynamic(() => import("./components/CursorGlow"));
 import Services from "./components/Services";
 import { getPublishedGuides } from "@/lib/guides";
 import Faq from "./components/Faq";
@@ -8,10 +12,8 @@ import React from "react";
 import SiteHeader from "./components/SiteHeader";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Works from "./components/Works";
 import Stack from "./components/Stack";
 import Contact from "./components/Contact";
-import CursorGlow from "./components/CursorGlow";
 import SmoothScroll from "./components/SmoothScroll";
 import Intro from "./components/Intro";
 import MotionPrefs from "./components/MotionPrefs";

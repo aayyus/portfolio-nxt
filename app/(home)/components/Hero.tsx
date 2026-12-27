@@ -188,7 +188,7 @@ export default function Hero({ skills }: { skills: Skill[] }) {
           <span className="label absolute left-4 top-4 opacity-75">
             Stack / {String(skills.length).padStart(2, "0")} tools
           </span>
-          <span className="label absolute bottom-4 right-4 hidden opacity-40 md:block">
+          <span className="label absolute bottom-4 right-4 hidden opacity-75 md:block">
             Hover to pause
           </span>
           <Orbit skills={skills} />
